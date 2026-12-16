@@ -1,6 +1,6 @@
 # fita-bench
 
-[![CI](https://github.com/Fita-data/fita-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/Fita-data/fita-bench/actions) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Docs](https://img.shields.io/badge/docs-fita-243554)](https://fita-data.github.io/fita-docs/)
+[![CI](https://github.com/Fita-data/fita-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/Fita-data/fita-bench/actions) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Docs](https://img.shields.io/badge/docs-fita-243554)](https://docs.gathered.so/)
 
 The benchmark of [fita](https://github.com/Fita-data/fita). It makes up Spanish companies, spreads them over four sources with the errors real master data has, runs fita on them and scores the result against the truth, so every change to matching is judged with numbers.
 
