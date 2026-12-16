@@ -1,0 +1,16 @@
+# The online shop: customers type their own data; email is reliable, the
+# tax id often missing.
+name: ecommerce
+errors:
+  typos: 0.08
+  legal_form_variants: 0.60
+  abbreviations: 0.05
+  case_and_accents: 0.25
+  address_formats: 0.60
+  tax_id_noise: 0.20
+  missing: 0.25
+  phone_formats: 0.60
+  email_changes: 0.10
+  shared_contacts: 0.10
+  name_collisions: 0.50
+  company_moves: 0.70

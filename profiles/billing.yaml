@@ -1,0 +1,15 @@
+# Billing: tax id and account are checked, names less so.
+name: billing
+errors:
+  typos: 0.04
+  legal_form_variants: 0.40
+  abbreviations: 0.15
+  case_and_accents: 0.30
+  address_formats: 0.30
+  tax_id_noise: 0.04
+  missing: 0.03
+  phone_formats: 0.30
+  email_changes: 0.15
+  shared_contacts: 0.60
+  name_collisions: 0.50
+  company_moves: 0.40

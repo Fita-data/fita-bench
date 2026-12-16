@@ -1,0 +1,15 @@
+# The ERP is the source of truth: few errors, old encoding, upper case.
+name: erp
+errors:
+  typos: 0.02
+  legal_form_variants: 0.30
+  abbreviations: 0.10
+  case_and_accents: 0.40
+  address_formats: 0.30
+  tax_id_noise: 0.05
+  missing: 0.02
+  phone_formats: 0.20
+  email_changes: 0.05
+  shared_contacts: 0.30
+  name_collisions: 0.50
+  company_moves: 0.20

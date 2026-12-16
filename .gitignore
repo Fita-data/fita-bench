@@ -25,6 +25,7 @@ AGENTS.md
 
 # Rust
 /target/
+/.cargo/config.toml
 
 # Generated datasets are never committed
 /out/

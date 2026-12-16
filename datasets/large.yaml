@@ -1,0 +1,30 @@
+# Dataset large of the benchmark. Everything that decides the data is here:
+# change it and the generator version, and recompute the baselines.
+name: large
+seed: 42
+records: 1000000
+internal_duplicates: 0.05
+company_moves: 0.06
+legal_forms:
+  SL: 0.70
+  SA: 0.08
+  SLU: 0.10
+  self_employed: 0.10
+  other: 0.02
+sources:
+  erp:
+    presence: 0.80
+    profile: erp
+  crm:
+    presence: 0.60
+    profile: crm
+  ecommerce:
+    presence: 0.45
+    profile: ecommerce
+  billing:
+    presence: 0.55
+    profile: billing
+traps:
+  agencies: 200
+  clients_per_agency: 20
+  name_collisions: 0.03

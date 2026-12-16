@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Fita-data/fita/v0.1.0/schemas/0.1/rules.schema.json
+domain: customers
+version: 1
+rules:
+  # Two records with the same valid tax id are the same company.
+  - name: same_tax_id
+    when: [equal(tax_id), valid(tax_id)]
+    confidence: 1.0
+  # Two valid and different tax ids are never the same company.
+  - name: different_tax_id
+    when: [different(tax_id), valid(tax_id)]
+    action: never_merge
+    on_conflict: keep_apart
+  # Same bank account and very similar name: same company.
+  - name: same_iban_and_name
+    when: [equal(iban), valid(iban), similarity(legal_name) >= 0.85]
+    confidence: 0.95
+  # Same email and similar name, sharing words: an agency's email is
+  # shared by its clients, whose names only start alike.
+  - name: same_email_and_name
+    when: [equal(email), similarity(legal_name.core) >= 0.85, token_set(legal_name.core) >= 0.6]
+    confidence: 0.9
+  # Same phone and similar name, sharing words.
+  - name: same_phone_and_name
+    when: [equal(phone), valid(phone), similarity(legal_name.core) >= 0.85, token_set(legal_name.core) >= 0.6]
+    confidence: 0.85
+  # Very similar name in the same postcode: a person should look.
+  - name: similar_name_same_postcode
+    when: [equal(postcode), prefix(legal_name.core, 4), similarity(legal_name.core) >= 0.9]
+    confidence: 0.8
+    action: review
+survivorship:
+  tax_id: [valid, most_frequent]
+  legal_name: [most_frequent, longest]
+  email: [most_recent, most_frequent]
+  phone: [valid, most_recent]
+  address: [most_recent, longest]
+  postcode: [most_frequent]
+  city: [most_frequent]
+  iban: [valid, most_recent]

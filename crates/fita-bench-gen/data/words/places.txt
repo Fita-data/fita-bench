@@ -1,0 +1,20 @@
+del Norte
+del Sur
+de Levante
+del Mediterráneo
+del Atlántico
+del Valle
+de la Sierra
+de la Ribera
+del Río
+de la Costa
+del Centro
+de la Meseta
+del Puerto
+de la Vega
+del Campo
+de la Montaña
+del Llano
+de Poniente
+del Cantábrico
+de la Huerta

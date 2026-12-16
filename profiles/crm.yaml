@@ -1,0 +1,15 @@
+# The CRM is typed by sales people: typos, missing fields, any format.
+name: crm
+errors:
+  typos: 0.10
+  legal_form_variants: 0.50
+  abbreviations: 0.20
+  case_and_accents: 0.20
+  address_formats: 0.50
+  tax_id_noise: 0.15
+  missing: 0.12
+  phone_formats: 0.50
+  email_changes: 0.20
+  shared_contacts: 0.50
+  name_collisions: 0.50
+  company_moves: 0.60

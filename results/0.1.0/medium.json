@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "tool": "fita",
+  "fita": {
+    "version": "0.1.0",
+    "commit": "unknown",
+    "date": "unknown",
+    "target": "aarch64-apple-darwin"
+  },
+  "gen_version": 1,
+  "dataset": "medium",
+  "seed": 42,
+  "cached": true,
+  "machine": {
+    "cpu": "Apple M4 Pro",
+    "cores": 14,
+    "memory_bytes": 25769803776,
+    "os": "macos aarch64"
+  },
+  "seconds": {
+    "generate": 0.0,
+    "init": 0.086985208,
+    "run": 3.301796334,
+    "export": 3.631939042,
+    "review": 1.963767834,
+    "score": 0.216533834
+  },
+  "run_peak_memory_bytes": 378798080,
+  "peak_memory_bytes": 950222848,
+  "score": {
+    "schema_version": 1,
+    "records": 200002,
+    "entities": 81884,
+    "clusters": 84911,
+    "missing_records": 0,
+    "unknown_records": 0,
+    "unreviewed": {
+      "pairs": {
+        "precision": 0.9766203858220412,
+        "recall": 0.9514645711963149,
+        "f1": 0.9638783739641007,
+        "true_positives": 175569,
+        "predicted": 179772,
+        "actual": 184525
+      },
+      "bcubed": {
+        "precision": 0.9885506859217263,
+        "recall": 0.970818458482121,
+        "f1": 0.9796043341592691
+      },
+      "exact_entities": 0.923904547897025,
+      "ari": 0.9638780450470393,
+      "splits": 4654,
+      "merges": 1627
+    },
+    "perfect_review": {
+      "pairs": {
+        "precision": 0.9764079271978695,
+        "recall": 0.9716244411326379,
+        "f1": 0.9740103111265639,
+        "true_positives": 179289,
+        "predicted": 183621,
+        "actual": 184525
+      },
+      "bcubed": {
+        "precision": 0.988403735010283,
+        "recall": 0.9829716702833186,
+        "f1": 0.9856802187025661
+      },
+      "exact_entities": 0.9464242098578477,
+      "ari": 0.9740100719293927,
+      "splits": 2704,
+      "merges": 1627
+    },
+    "traps": {
+      "pairs": {
+        "name_collisions": 2413,
+        "shared_contacts": 7600
+      },
+      "joined": {
+        "name_collisions": 0,
+        "shared_contacts": 0
+      },
+      "total_joined": 0
+    },
+    "review": {
+      "pairs": 4781,
+      "same_entity": 3185,
+      "records": 6744,
+      "record_share": 0.033719662803371964
+    }
+  }
+}

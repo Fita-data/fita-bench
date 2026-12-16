@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. This file covers how changes get in. For how the repository is organized and how to work on it, see [docs/DESIGN.md](docs/DESIGN.md).
+Thanks for helping. This file covers how changes get in. For how the repository is organized, see the [README](README.md) and [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Before you start
 
@@ -22,20 +22,25 @@ Keep them short and plain, written like a person explaining the change to a coll
 
 ## Checks
 
-Run these before pushing a branch. CI runs the same.
+Run these before pushing a branch. CI runs the same, and also checks that `small` gives the same bytes on Linux, macOS and Windows.
 
 ```sh
 cargo fmt --all
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
+cargo deny check
 ```
+
+The end to end test needs a fita binary: `FITA_BIN=../fita/target/release/fita cargo test --release -p fita-bench-run -- --ignored`.
+
+## Changing the generator
+
+The numbers of fita improve by changing fita (its rules, its mapping suggestion, its packs), never the generator. A change to what the generator writes is fine when it makes the data more like real data; it raises `GEN_VERSION` in `crates/fita-bench-gen/src/lib.rs`, and fita's `bench/baseline.json` is taken again in a commit of its own that says why. Every random choice comes from the ChaCha8 streams seeded in `generate`: no `thread_rng`, no `HashMap` order, nothing that depends on the machine.
 
 ## Pull requests
 
 The description answers three things in plain sentences. What changes, why, and how you tested it. A pull request merges when CI is green and a maintainer approves it. Only maintainers push to `main`.
 
-
-
 ## Data
 
-Test data is synthetic. Never commit real company names, tax ids, emails, phones, addresses or credentials.
+Test data is synthetic. Never commit real company names, tax ids, emails, phones, addresses or credentials. Word lists in `crates/fita-bench-gen/data/words/` hold generic words, frequent surnames and given names, and real postcodes, which are not personal data; generated datasets are never committed.
