@@ -42,6 +42,20 @@ fn the_same_seed_writes_the_same_bytes() {
 }
 
 #[test]
+fn the_workbook_does_not_say_on_which_system_it_was_made() {
+    let dir = tempfile::tempdir().unwrap();
+    small(42, dir.path());
+    let bytes = std::fs::read(dir.path().join("crm.xlsx")).unwrap();
+    let systems: Vec<u8> = bytes
+        .windows(6)
+        .filter(|window| window.starts_with(b"PK\x01\x02"))
+        .map(|window| window[5])
+        .collect();
+    assert_eq!(systems.len(), 10);
+    assert!(systems.iter().all(|system| *system == 3), "{systems:?}");
+}
+
+#[test]
 fn another_seed_writes_other_data() {
     let first = tempfile::tempdir().unwrap();
     let second = tempfile::tempdir().unwrap();

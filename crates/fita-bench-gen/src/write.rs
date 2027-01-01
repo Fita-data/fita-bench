@@ -197,7 +197,33 @@ fn workbook(header: &[&str], rows: impl Iterator<Item = Vec<String>>) -> Result<
                 .map_err(|e| failed("crm", e))?;
         }
     }
-    book.save_to_buffer().map_err(|e| failed("crm", e))
+    let mut bytes = book.save_to_buffer().map_err(|e| failed("crm", e))?;
+    same_on_every_system(&mut bytes);
+    Ok(bytes)
+}
+
+/// Every entry of the directory of a zip says on which system it was made,
+/// the only byte of a workbook that changes between them: writes Unix in all.
+fn same_on_every_system(zip: &mut [u8]) {
+    const UNIX: u8 = 3;
+    let number = |zip: &[u8], at: usize, size: usize| {
+        zip[at..at + size]
+            .iter()
+            .rev()
+            .fold(0, |value, byte| value << 8 | usize::from(*byte))
+    };
+    let Some(end) = zip.windows(4).rposition(|bytes| bytes == b"PK\x05\x06") else {
+        return;
+    };
+    let mut entry = number(zip, end + 16, 4);
+    while zip[entry..].starts_with(b"PK\x01\x02") {
+        zip[entry + 5] = UNIX;
+        let extra: usize = [28, 30, 32]
+            .iter()
+            .map(|at| number(zip, entry + at, 2))
+            .sum();
+        entry += 46 + extra;
+    }
 }
 
 /// `truth.csv`: `source,source_id,entity_id`.
